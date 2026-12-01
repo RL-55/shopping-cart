@@ -15,11 +15,15 @@
             <div class="total">
                 
             </div>
-            <form action="submit">
-                <label for="coupon">Enter Coupon Codes</label>
-                <input type="text" name="coupon"/>
-                <button id="coupon-btn" type="submit">Enter Code</button>
-            </form>
+            <div class="discount-box">
+                <form action="submit">
+                    <label for="coupon" class="discount">Enter Coupon Codes</label>
+                    <input type="text" name="coupon" id="coupon"/>
+                    <button id="discount-btn" type="submit">Enter Code</button>
+                </form>
+                <p class="discount-applied"> </p>
+            </div>
+            
         </section>
         <script src="app.js"></script>
     </body>

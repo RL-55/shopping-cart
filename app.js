@@ -33,9 +33,7 @@ shop=[
     {element:"Gold", price:20430.96, abbreviation:"Au",  atomicNumber:79, image:"Gold.jpg"},
 ]
 cart={items:[],price:0}
-/* cart=[]
-cost=0
-cartfiller=[] */
+
 /*
 function shoppingAdd(z){
     shop.forEach(function(shop){
@@ -94,31 +92,30 @@ function inject(){
 }
 inject();
 
-const buttons = document.querySelectorAll("button");
+const buttons = document.querySelectorAll("#buy");
 buttons.forEach((button)=>
   button.addEventListener("click",function(event){
     const nextItem = (event.target.closest(".card").getAttribute("data-item"));
     const nextPrice = (event.target.closest(".card").getAttribute("data-cost"));
     cart.price += parseFloat(nextPrice)
     listItems = cart.items
-    console.log(listItems)
     dupeItems = false
     listItems.forEach(cart =>{
         if(nextItem === cart){
-            console.log('dupe')
             const change = document.querySelector(`#${nextItem}`)
             change.dataset.amount ++
+            
             change.textContent= `${nextItem} $${nextPrice} x${change.dataset.amount}`  
             change.insertAdjacentHTML("beforeend", `<button id="remove">x</button> `)
             dupeItems = true
             const newTotal = document.querySelector('.total-title');
             newTotal.textContent = `Subtotal: $${cart.price}`;
         } else{
-            console.log('not dupe')
+            
     }})
   if(dupeItems === false){
-    const x = document.querySelector(".cart");
-    x.insertAdjacentHTML("beforeend",
+    const insideCart = document.querySelector(".cart");
+    insideCart.insertAdjacentHTML("beforeend",
         `<p id="${nextItem}" data-buy="${nextItem}" data-amount=1> ${nextItem} $${nextPrice}
         <button id="remove">x</button> </p>`)
     const newTotal = document.querySelector('.total-title');
@@ -126,30 +123,29 @@ buttons.forEach((button)=>
     cart.items.push(`${nextItem}`)
     }}));
 
-
-
-
-
-
-/* 
-const buttons=document.querySelectorAll("button")
-buttons.forEach((button) => 
-    button.addEventListener("click", function (event){
-        const nextItem=event.target.closest(".card").getAttribute("data-item")
-        const nextCost=event.target.closest(".card").getAttribute("data-cost")
-        console.log(nextCost)
-        console.log(nextItem)
-        cart += `{element:${nextItem}, price:${nextCost}, amount:1}, `
-        cart.price += parseFloat(nextCost)
-        console.log(cart)
-    }
-)); */
-document.querySelector("form").addEventListener("submit", function(event){
+couponchecker = 0
+document.querySelector("form").addEventListener("submit", function (event) {
     event.preventDefault();
-    console.log("submitted form");
-    let c = document.querySelector("#coupon");
-    console.log(c.textContent)
-})
+    y = document.querySelector("#coupon");
+    w = document.querySelector(".discount-applied")
+    if (y.value.toLowerCase() !== "typicalgamer" && y.value.toLowerCase() !== "lebron") {
+        w.textContent = "Invalid discount"
+        y.value = "";
+    }
+    else if (y.value.toLowerCase() === "typicalgamer" || y.value.toLowerCase() === "lebron") {  
+        if (couponchecker >= 1){
+            w.textContent = ">You can only apply one discount"
+            y.value = "";
+        }
+        else {      
+            w.textContent = "Discount has been applied"
+            couponchecker += 1
+            y.value = "";
+        }      
+    }
+}
+)
+
 //select the contianer
 //create inject function that takes argument for item
 //inject 1 full HTML card into the container
