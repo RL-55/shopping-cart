@@ -54,11 +54,6 @@ function inject(){
 }
 inject();
 
-
-
-
-
-
 const buttons = document.querySelectorAll("#buy");
 buttons.forEach((button)=>
   button.addEventListener("click",function(event){
@@ -89,10 +84,6 @@ buttons.forEach((button)=>
     removeButton();
     }}));
 
-
-
-
-
 function removeButton(){
     const remove = document.querySelectorAll(".select");
     remove.forEach((button)=>
@@ -111,10 +102,8 @@ function removeButton(){
                 change.insertAdjacentHTML("beforeend", `<button id="remove">x</button> `)
                 if(change.dataset.amount <=0){
                     change.remove()
-                    newTotal.textContent = `Subtotal: $${cart.price}`;
-                    cart.items.remove(`${removeItem}`)
-                    //const fruits = ["apple", "banana", "orange", "banana"];
-                    //const updatedFruits = fruits.filter(item => item !== "banana");
+                    console.log(listItems)
+
                 }
             }})
     }));
