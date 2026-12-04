@@ -39,8 +39,9 @@ cart={items:[],price:0}
 function inject(){
     const cardmenu = document.querySelector(".cardsmenu");
     shop.forEach(shop => {
+    stockNumber = Math.round((Math.random()*16)+3)
     cardmenu.insertAdjacentHTML("beforeend", `
-        <div class="card" data-item="${shop.element}" data-cost=${shop.price}> 
+        <div class="card" id="M${shop.element}" data-item="${shop.element}" data-cost=${shop.price} data-stock=${stockNumber}> 
             <h2 class="title">${shop.element}</h2>
             <img class ="image" src="img/${shop.image}" alt="">
             <p class="desc">Abbreviation: ${shop.abbreviation}</p>
@@ -59,6 +60,9 @@ buttons.forEach((button)=>
   button.addEventListener("click",function(event){
     const nextItem = (event.target.closest(".card").getAttribute("data-item"));
     const nextPrice = (event.target.closest(".card").getAttribute("data-cost"));
+    const nextStock = (event.target.closest(".card").getAttribute("data-stock"));
+    const current = document.querySelector(`#M${nextItem}`)
+    if (current.dataset.stock > 0){
     cart.price += parseFloat(nextPrice)
     listItems = cart.items
     dupeItems = false
@@ -82,7 +86,25 @@ buttons.forEach((button)=>
     newTotal.textContent = `Subtotal: $${cart.price}`;
     cart.items.push(`${nextItem}`)
     removeButton();
-    }}));
+    }}
+
+    current.dataset.stock --
+    console.log(current.dataset.stock)
+    }
+));
+
+function filterByCat(category) {
+  document.querySelectorAll(".card").forEach((card) => {
+    let cardCat = card.getAttribute("data-category");
+    if (category === cardCat || category === "all") {
+      card.style.display = "";
+    } else {
+      card.style.display = "none";
+    }
+  });
+}
+filterByCat("all");
+
 
 function removeButton(){
     const remove = document.querySelectorAll(".select");
@@ -90,39 +112,43 @@ function removeButton(){
     button.addEventListener("click",function(event){
         const removeItem = (event.target.closest(".select").getAttribute("data-buy"));
         const removePrice = (event.target.closest(".select").getAttribute("data-price"));
-        cart.price -= parseFloat(removePrice)
+        cart.price -= Math.round((parseFloat(removePrice))*100)/100
+        cart.price = Math.round(cart.price*100)/100
+        if(cart.price<0){
+            cart.price = 0
+        }
         listItems = cart.items
         const newTotal = document.querySelector('.total-title');
         newTotal.textContent = `Subtotal: $${cart.price}`;
-        listItems.forEach(cart =>{
-            if(removeItem === cart){
+        listItems.forEach(listItem =>{
+            if(removeItem === listItem){
                 const change = document.getElementById(removeItem)
                 change.dataset.amount --
-                change.textContent= `${removeItem} $${removePrice} x ${change.dataset.amount}`  
+                change.textContent= `${removeItem} $${removePrice} x${change.dataset.amount}`  
                 change.insertAdjacentHTML("beforeend", `<button id="remove">x</button> `)
-                if(change.dataset.amount <=0){
-                    change.remove()
-                    console.log(listItems)
-
+            if(change.dataset.amount <=0){
+                change.remove()
+                newList = cart.items
+                const index = newList.indexOf(removeItem);
+                if (index !== -1){
+                    newList.splice(index,1);
+                }
+                cart.items = newList
                 }
             }})
     }));
 }
-
-
-
-
 
 couponchecker = 0
 document.querySelector("form").addEventListener("submit", function (event) {
     event.preventDefault();
     y = document.querySelector("#coupon");
     w = document.querySelector(".discount-applied")
-    if (y.value.toLowerCase() !== "typicalgamer" && y.value.toLowerCase() !== "lebron") {
+    if (y.value.toLowerCase() !== "science" && y.value.toLowerCase() !== "superconducter" && y.value.toLowerCase() !== "gold") {
         w.textContent = "Invalid discount"
         y.value = "";
     }
-    else if (y.value.toLowerCase() === "typicalgamer" || y.value.toLowerCase() === "lebron") {  
+    else if (y.value.toLowerCase() === "science" || y.value.toLowerCase() === "superconducter" || y.value.toLowerCase() === "gold") {  
         if (couponchecker >= 1){
             w.textContent = ">You can only apply one discount"
             y.value = "";
