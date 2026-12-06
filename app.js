@@ -100,26 +100,21 @@ buttons.forEach((button)=>
     }
 ));
 
-    const filter = document.querySelectorAll(".filterbutton");
-    filter.forEach((filter)=>
+const filter = document.querySelectorAll(".filterbutton");
+filter.forEach((filter)=>
     filter.addEventListener("click",function(event){
-    const nextFilter = (event.target.closest(".filterbutton"));
-    category = event.currentTarget.id
-    console.log(nextFilter)
-    console.log(category)
+        const nextFilter = (event.target.closest(".filterbutton"));
+        category = event.currentTarget.id
         document.querySelectorAll(".card").forEach((card) => {
-    let cardCategory = card.getAttribute("data-category");
-    if (category === cardCategory || category === "all") {
-      card.style.display = "";
-    } else {
-      card.style.display = "none";
+            let cardCategory = card.getAttribute("data-category");
+            if (category === cardCategory || category === "all") {
+                card.style.display = "";
+            } else {
+                card.style.display = "none";
+            }
+        });
     }
-    });
-    }))
-
-
-
-
+))
 
 function removeButton(){
     const remove = document.querySelectorAll(".select");
