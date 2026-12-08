@@ -1,7 +1,10 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 +shop=[
 =======
+=======
+>>>>>>> parent of 60f2f3d (Update app.js)
 /* We will be creating a project that allows users to browse items and add
 them to a shopping cart. You may use any theme you want. This project will
 be revisited several times (adding UI layer, advanced sorting methods) so
@@ -15,6 +18,9 @@ Provide users a total for their purchase
 All items shown and filtered on screen
 Shopping cart with add/remove buttons and total order price */
 shop=[
+<<<<<<< HEAD
+>>>>>>> parent of 60f2f3d (Update app.js)
+=======
 >>>>>>> parent of 60f2f3d (Update app.js)
     {element:"Oxygen", price:0.02, abbreviation:"O",  atomicNumber:8, image:"Oxygen.png"},
     {element:"Calcium", price:1.64, abbreviation:"Ca",  atomicNumber:20, image:"Calcium.png"},
@@ -106,6 +112,7 @@ buttons.forEach((button)=>
     const currentStock = document.querySelector(`.stock#S${nextItem}`);
     if (current.dataset.stock > 0){
 <<<<<<< HEAD
+<<<<<<< HEAD
         cart.price += parseFloat(nextPrice)
         listItems = cart.items
         dupeItems = false
@@ -122,6 +129,8 @@ buttons.forEach((button)=>
 <<<<<<< HEAD
         removeButton();
 =======
+=======
+>>>>>>> parent of 60f2f3d (Update app.js)
     cart.price += parseFloat(nextPrice)
     listItems = cart.items
     dupeItems = false
@@ -135,6 +144,9 @@ buttons.forEach((button)=>
         change.insertAdjacentHTML("beforeend", `<button id="remove">x</button> `)
         dupeItems = true
     }    removeButton();
+<<<<<<< HEAD
+>>>>>>> parent of 60f2f3d (Update app.js)
+=======
 >>>>>>> parent of 60f2f3d (Update app.js)
     })
   if(dupeItems === false){
@@ -146,6 +158,7 @@ buttons.forEach((button)=>
     newTotal.textContent = `Subtotal: $${cart.price}`;
     cart.items.push(`${nextItem}`)
     removeButton();
+<<<<<<< HEAD
 <<<<<<< HEAD
     }
     }
@@ -165,6 +178,10 @@ buttons.forEach((button)=>
     }
 
 >>>>>>> ed2cc6503fc3ed5c436069eb404ff2ba65d0a763
+=======
+    }}
+
+>>>>>>> parent of 60f2f3d (Update app.js)
 =======
     }}
 
