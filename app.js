@@ -1,8 +1,11 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 +shop=[
 =======
+=======
+>>>>>>> parent of 60f2f3d (Update app.js)
 =======
 >>>>>>> parent of 60f2f3d (Update app.js)
 /* We will be creating a project that allows users to browse items and add
@@ -19,6 +22,9 @@ All items shown and filtered on screen
 Shopping cart with add/remove buttons and total order price */
 shop=[
 <<<<<<< HEAD
+<<<<<<< HEAD
+>>>>>>> parent of 60f2f3d (Update app.js)
+=======
 >>>>>>> parent of 60f2f3d (Update app.js)
 =======
 >>>>>>> parent of 60f2f3d (Update app.js)
@@ -113,6 +119,7 @@ buttons.forEach((button)=>
     if (current.dataset.stock > 0){
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         cart.price += parseFloat(nextPrice)
         listItems = cart.items
         dupeItems = false
@@ -131,6 +138,8 @@ buttons.forEach((button)=>
 =======
 =======
 >>>>>>> parent of 60f2f3d (Update app.js)
+=======
+>>>>>>> parent of 60f2f3d (Update app.js)
     cart.price += parseFloat(nextPrice)
     listItems = cart.items
     dupeItems = false
@@ -145,6 +154,9 @@ buttons.forEach((button)=>
         dupeItems = true
     }    removeButton();
 <<<<<<< HEAD
+<<<<<<< HEAD
+>>>>>>> parent of 60f2f3d (Update app.js)
+=======
 >>>>>>> parent of 60f2f3d (Update app.js)
 =======
 >>>>>>> parent of 60f2f3d (Update app.js)
@@ -158,6 +170,7 @@ buttons.forEach((button)=>
     newTotal.textContent = `Subtotal: $${cart.price}`;
     cart.items.push(`${nextItem}`)
     removeButton();
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     }
@@ -178,6 +191,10 @@ buttons.forEach((button)=>
     }
 
 >>>>>>> ed2cc6503fc3ed5c436069eb404ff2ba65d0a763
+=======
+    }}
+
+>>>>>>> parent of 60f2f3d (Update app.js)
 =======
     }}
 
